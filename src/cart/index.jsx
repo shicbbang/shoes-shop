@@ -1,57 +1,83 @@
-import React from "react"
+import React, { useState } from "react"
 import Table from 'react-bootstrap/Table';
 import userStore from "../store/userStore";
 import cartStore from "../store/cartStore";
-import { Form, Row, Col, Button, InputGroup } from "react-bootstrap"
+import {Form, Row, Col, Button, InputGroup} from "react-bootstrap"
 
-function Cart() {
+function Cart(){
   // 특정 스테이트만 가져오는 방법
-  const userName = userStore((state) => state.userName)
+  const userName = userStore((state)=> state.userName)
   // console.log(userName);
   // console.log(productName)
   // console.log(productStock)
 
   // 카트 데이터 가져오기
   // const cartData = cartStore((x)=> x.cartData);
-  const { cartData } = cartStore();
+  const {cartData, addItem, removeItem, updateItem} = cartStore();
 
   console.log(cartData)
 
-  // 폼 정보를 저장하는 state 제작
-  const [form, setForm] = userState({
+  // 폼 정보를 저장하는 스테이트
+  const [form, setForm] = useState({
     id: "",
-    name: "",
+    name : "",
     count: 1,
   })
 
-  // form 내부의 input 상자의 값이 바뀔 때, state에 저장
-  const onChange = (e) => {
-    // 수정 중인 상자의 name과 value 속성을 가져옴
+  // 폼 내부의 input 상자의 값이 바뀔 때 스테이트에 저장
+  const onChange = (e)=>{
+    // 수정 중인 상자의 name, value 속성을 가져옴.
     const {name, value} = e.target;
-    
-    // state에서 이전 state 값을 활용
+    // 스테이트에서 이전 스테이트 값을 활용
     // prev : form state 이전 값을 의미
     // setForm(updated);
-    setForm ((prev) =>{
-    // 이전 값을 변수로 저장
-    const updated= {... prev};
+    setForm((prev) => {
+      // 이전 값을 변수로 저장
+      const updated = {... prev}
 
-    if(name=== "id" || name==="count"){
-      // id와 count는 숫자 필트니까... 숫자로 변경
-      if(value === ""){
-        updated[name] = "";
-      }else{
-      updated[name] = Number(value)
+      if(name==="id" || name==="count"){
+        // id와 count는 숫자 필드니까... 숫자로 변경
+        if(value === ""){
+          updated[name] = "";
+        } else {
+          updated[name] = Number(value)
+        }
+      } else if(name==="name"){
+        updated[name] = value;
       }
-    }else if(name==="name"){
-     updated[name] = value;
-    }
-    // console.log(updated)
-    return updated;
+      return updated;
     })
   }
 
-  return (
+  // 데이터 추가 단추 클릭 함수
+  const handleAdd = () => {
+    addItem(form);
+    clearForm();
+  }
+
+  // 데이터 삭제 처리 함수
+  const handleDelete = () => {
+    removeItem(form.id)
+    clearForm();
+  }
+
+  // 데이터 수정 단추 클릭 시 수행 함수
+  const handleUpdate =() => {
+    updateItem(form.id, form)
+    console.log(form.id)
+    console.log(form)
+    clearForm()
+  }
+
+  const clearForm = () => {
+    setForm({
+      id: "",
+      name:"",
+      count:1
+    })
+  }
+
+  return(
     <div>
       {/* CRUD 테스트 용 폼 */}
       <Form className="mb-3 px-3">
@@ -79,19 +105,21 @@ function Cart() {
             <Form.Label>수량</Form.Label>
             <InputGroup>
               <Form.Control name="count"
-                type="number"
-                placeholder="1"
-                min={1}
-                value={form.count}
-                onChange={onChange}
+              type="number"
+              placeholder="1"
+              min={1}
+              value={form.count}
+              onChange={onChange}
               />
-
             </InputGroup>
           </Col>
           <Col xs={12} md={2} className="d-flex gap-2">
-            <Button variant="primary" className="flex-fill">추가</Button>
-            <Button variant="warning" className="flex-fill">수정</Button>
-            <Button variant="danger" className="flex-fill">삭제</Button>
+            <Button variant="primary" className="flex-fill" onClick={handleAdd}>
+              추가</Button>
+            <Button variant="warning" className="flex-fill" onClick={handleUpdate}>
+              수정</Button>
+            <Button variant="danger" className="flex-fill" onClick={handleDelete}>
+              삭제</Button>
           </Col>
         </Row>
       </Form>
@@ -106,8 +134,8 @@ function Cart() {
         </thead>
         <tbody>
           {
-            cartData.map((item, index) => {
-              return (
+            cartData.map((item, index)=>{
+              return(
                 <tr key={index}>
                   <th>{item.id}</th>
                   <th>{item.name}</th>

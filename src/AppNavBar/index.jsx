@@ -16,8 +16,8 @@ function AppNavBar(){
   // console.log(loginUser)
 
   // store에서 정보 가져오기(zustand 사용)
-  const {userName, productStock, productName, changeName, addProduct}
-   = userStore();
+  const {userName, productStock, productName, changeName, addProduct} 
+          = userStore();
 
   // console.log(productName);
   // console.log(productStock);
@@ -40,12 +40,12 @@ function AppNavBar(){
               </NavDropdown>
             </Nav>
             <Nav className="ms-auto align-items-center">
-              <Nav.Link as="span"
-              onClick={()=>{
-                changeName()
-                addProduct('르무통', 5)
-              }} >
-                유저변경</Nav.Link>
+              <Nav.Link as="span" 
+                  onClick={()=>{
+                    changeName()
+                    addProduct('르무통', 5)
+                  }}  >
+                  유저변경</Nav.Link>
               <Nav.Link as="span">{`${userName}님 로그인 됨.`}</Nav.Link>
             </Nav>
           </Container>

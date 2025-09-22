@@ -19,7 +19,7 @@ const userStore = create((set)=>(
         productStock: [... state.productStock, 1]
       }
     )),
-    //오버로딩을 지원하지 않음, --> 나중것이 쓰임
+    // 오버로딩 지원않음. --> 나중것이 쓰임
     addProduct: (name, stock=1)=> set((state)=>(
       // state.productName : 이전 값
       { 
@@ -28,5 +28,5 @@ const userStore = create((set)=>(
       }
     )),
   }
-))
+));
 export default userStore;
